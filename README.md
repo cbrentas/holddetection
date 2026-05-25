@@ -2,7 +2,14 @@
 
 ## Project Overview
 
-This project is a machine learning backend for climbing wall hold detection. The goal is to detect and locate climbing holds on a wall from an uploaded image using a trained object detection model. It demonstrates a scalable approach transitioning from a notebook-trained model to a production system.
+This project is a machine learning backend for climbing wall hold detection. The goal is to detect and locate climbing holds on a wall from an uploaded image using a trained object detection model. It demonstrates the transition from notebook-based model development to a production-style system with asynchronous inference, persistent wall objects, editable predictions, and deployment behind a reverse proxy.
+
+## Live Beta & Training Report
+
+- **App**: https://header.cr7sp3r.com/bbro
+- **Model Training Report**: https://header.cr7sp3r.com/bbro/training-report
+
+The training report summarizes the YOLOv8 experiment workflow, dataset preparation, W&B tracking, benchmark checks, and model selection process.
 
 ## System Architecture
 
@@ -40,6 +47,7 @@ The platform treats holds and routes with a specific set of rules to accommodate
 - **RouteHold**: A relation linking a route to `wall_holds`. Does NOT duplicate geometry.
 
 **Key Rule**:
+
 - **Predictions** = immutable ML output
 - **WallHolds** = editable geometry layer
 - **Routes** = relational overlay on top of `wall_holds`
@@ -76,17 +84,20 @@ Key directories and their purpose:
 To run the full stack locally for development or testing:
 
 1. **Create virtual environment**: Ensure an isolated Python ecosystem.
+
    ```bash
    python -m venv venv
    source venv/bin/activate
    ```
 
 2. **Install dependencies**:
+
    ```bash
    pip install -r requirements.txt
    ```
 
 3. **Run uvicorn**: Start the FastAPI development server.
+
    ```bash
    uvicorn app.main:app --host 127.0.0.1 --port 8010 --reload
    ```
@@ -120,6 +131,7 @@ Currently, files (uploaded images, annotated results, and model weights) are sto
 The repository provides simple tooling to track external ML experiments (e.g., runs from Google Colab) bridging tracking into the application's PostgreSQL database.
 
 You can register runs via scripts:
+
 ```bash
 python scripts/register_dataset.py dataset.json
 python scripts/register_training_run.py training_run.json

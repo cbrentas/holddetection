@@ -47,6 +47,10 @@ def read_bbro():
 def read_dashboard():
     return FileResponse("app/static/dashboard.html")
 
+@app.get("/bbro/training-report", include_in_schema=False)
+def read_training_report():
+    return FileResponse("app/static/training-report.html")
+
 @api_router.post("/uploads")
 def create_upload(
     file: UploadFile = File(...),
